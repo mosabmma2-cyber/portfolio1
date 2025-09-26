@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <title>لوحة تحكم مركز التدريب</title>
+
+    <!-- خط عربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- التنسيق العام -->
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        /* إصلاح شريط التنقل للموبايل */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;       /* الروابط تنزل تحت بعض لو الشاشة صغيرة */
+            gap: 10px;
+            align-items: center;
+            justify-content: center; /* الوسط */
+            padding: 10px;
+        }
+
+        .navbar a,
+        .navbar button {
+            flex: 1 1 auto;        /* العناصر تاخد مساحة متساوية */
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column; /* في الشاشات الصغيرة يكونوا تحت بعض */
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- شريط التنقل -->
+<nav class="navbar">
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="about.html">عن المركز</a>
+    <a href="contact.html">اتصل بنا</a>
+    <button onclick="logout()" class="btn">تسجيل الخروج</button>
+</nav>
+
+<!-- محتوى اللوحة -->
+<main class="page">
+    <section class="card" style="width:100%; max-width:900px;">
+        <h1 class="title">مرحبًا بك في مركز التدريب</h1>
+
+        <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+            <div class="card">
+                <h2>الدورات التدريبية</h2>
+                <p>إدارة الدورات المتاحة</p>
+                <a href="courses.html" class="btn">عرض الدورات</a>
+            </div>
+
+            <div class="card">
+                <h2>المتدربون</h2>
+                <p>عرض معلومات المتدربين</p>
+                <a href="admin.html" class="btn">عرض المتدربين</a>
+            </div>
+
+            <div class="card">
+                <h2>المدربون</h2>
+                <p>إدارة معلومات المدربين</p>
+                <a href="trainers.html" class="btn">عرض المدربين</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
